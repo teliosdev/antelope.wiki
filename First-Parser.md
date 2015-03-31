@@ -52,8 +52,8 @@ syntax.  We're going to want to have it generate into Ruby.
 # encoding: utf-8
 %}
 
-# This is the boundry between the "definitions" and the "productions".
-# Above are definitions that are used for Antelope to compile the
+# This is the boundry between the "directives" and the "productions".
+# Above are directives that are used for Antelope to compile the
 # parser.
 %%
 
@@ -98,3 +98,14 @@ module MyLibrary
 end
 ```
 
+This is the basic setup for an Ace langauge file.  The directives
+at the beginning take their syntax from Bison and Yacc.  Directives
+are formatted like `%<name> [<arguments>]*`; each argument can be
+plain text (`something`), quoted (`"something"`), in braces
+(`{something}`), or in carets (`<something>`).  Some directives
+sometimes require a specific type of argument to represent something.
+
+There are a few accepted directives by default.
+
+- `require`: This requires one argument.  This dictates the versions
+  of Antelope the Ace file can be compiled with.
